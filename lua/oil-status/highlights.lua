@@ -134,10 +134,9 @@ end
 function M.setup()
 	signcolumn_cache = nil
 	local cfg = config.get_raw()
-	for name, opts in pairs(cfg.git.highlights) do
-		if vim.fn.hlexists(name) == 0 then
-			vim.api.nvim_set_hl(0, name, opts)
-		end
+	for name, opts in pairs(cfg.highlights) do
+		opts.default = true
+		vim.api.nvim_set_hl(0, name, opts)
 	end
 end
 
